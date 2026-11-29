@@ -55,9 +55,13 @@ export XDG_CONFIG_HOME="$HOME/.config"
 
 export SHELLCHECK_OPTS="--external-sources"
 
-# Language
-export LANG='en_US.UTF-8'
-export LC_ALL="en_US.UTF-8"
+# Language: en_US.UTF-8 where it's installed, else C.UTF-8 (slim images only ship C.UTF-8)
+if locale -a 2>/dev/null | grep -qiE '^en_US\.utf-?8$'; then
+	export LANG='en_US.UTF-8'
+else
+	export LANG='C.UTF-8'
+fi
+# export LC_ALL="en_US.UTF-8"
 
 # Rust
 export CARGO_NET_GIT_FETCH_WITH_CLI=true
