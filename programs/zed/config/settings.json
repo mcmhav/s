@@ -46,6 +46,9 @@
         "flexible": false,
         "tool_permissions": {
             "tools": {
+                "mcp:prefect:prefect_unavailable": {
+                    "default": "allow"
+                },
                 "mcp:prefect:get_flows": {
                     "default": "allow"
                 },
