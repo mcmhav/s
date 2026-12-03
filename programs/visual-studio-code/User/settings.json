@@ -186,5 +186,7 @@
   "yaml.format.singleQuote": true,
   "zenMode.centerLayout": false,
   "workbench.colorTheme": "csys",
-  "gitpod.host": "https://gitpod.io"
+  "gitpod.host": "https://gitpod.io",
+  "window.closeWhenEmpty": false, // the default, so closing the last file doesn't close the window
+  "window.confirmBeforeClose": "always" // asks before quitting
 }
