@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "prefect": {
+      "type": "stdio",
+      "command": "/workspace/.home/bin/prefect-mcp",
+      "args": [],
+      "tools": ["*"]
+    }
+  }
+}

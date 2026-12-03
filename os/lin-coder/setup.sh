@@ -62,12 +62,17 @@ _setup_buildx_cache() {
     nohup "$bin" --wait 300 >"$dir/startup.log" 2>&1 &
   fi
 }
+_setup_mcp_servers() {
+  # Copilot (VS Code and the CLI) reads ~/.copilot/mcp-config.json; the dotfiles own it.
+  ln -sfn "$SCRIPT_PATH/config/mcp-config.json" "$HOME/.copilot/mcp-config.json"
+}
 _setup() {
   export CSYS_LOG_LEVEL=5
   export CSYS_SHALLOW_SETUP="true"
 
   _setup_persisted_state
   _setup_buildx_cache
+  _setup_mcp_servers
 
   export VS_CODE_SETTINGS_LOCATION="$HOME/.vscode-server/data/Machine/"
   csys install vs-code-server-config &
