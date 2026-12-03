@@ -17,25 +17,47 @@ case "$CSYS_OS" in
   ;;
 esac
 
+findCodeCli() {
+  local c app
+  command -v "$PACKAGE_COMMAND" 2>/dev/null && return
+  for c in \
+    "/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code" \
+    "$HOME/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code" \
+    "/opt/homebrew/bin/code" "/usr/local/bin/code"; do
+    if [ -x "$c" ]; then
+      echo "$c"
+      return
+    fi
+  done
+  # Spotlight fallback for non-standard install locations (mac only)
+  if command -v mdfind >/dev/null; then
+    app=$(mdfind "kMDItemCFBundleIdentifier == 'com.microsoft.VSCode'" 2>/dev/null | head -n1)
+    if [ -n "$app" ] && [ -x "$app/Contents/Resources/app/bin/code" ]; then
+      echo "$app/Contents/Resources/app/bin/code"
+    fi
+  fi
+}
+
 handleVSUser() {
-  ln -sf "$VS_CODE_SETUP_HOME/User/settings.json" "$VS_CODE_HOME_USER/settings.json"
-  ln -sf "$VS_CODE_SETUP_HOME/User/keybindings.json" "$VS_CODE_HOME_USER/keybindins.json"
+  mkdir -p "$VS_CODE_HOME_USER"
+  ln -sfn "$VS_CODE_SETUP_HOME/User/settings.json" "$VS_CODE_HOME_USER/settings.json"
+  ln -sfn "$VS_CODE_SETUP_HOME/User/keybindings.json" "$VS_CODE_HOME_USER/keybindings.json"
   #ln -sf "$VS_CODE_SETUP_HOME/User/snippets" "$VS_CODE_HOME_USER/snippets"
 }
 
-storeExtentions() {
-  storeLocation="extentions"
+storeExtensions() {
+  storeLocation="extensions"
   if [ -n "$1" ]; then
     storeLocation="$1"
   fi
 
-  code --list-extensions >"$VS_CODE_SETUP_HOME/$storeLocation"
+  "$CODE_BIN" --list-extensions >"$VS_CODE_SETUP_HOME/$storeLocation"
 }
 
 makeDiff() {
   tmp="$PWD"
   cd "$VS_CODE_SETUP_HOME" || exit
-  diff --strip-trailing-cr extentions "$1" | grep ">" | sed 's/> //g' >"$2"
+  diff --strip-trailing-cr extensions "$1" | grep ">" | sed 's/> //g' >"$2"
   cd "$tmp" || exit
 }
 
@@ -43,7 +65,7 @@ uninstallDiff() {
   tmpList="packagesListDel"
   diffList="diff"
 
-  storeExtentions $tmpList
+  storeExtensions $tmpList
 
   makeDiff $tmpList $diffList
 
@@ -51,28 +73,32 @@ uninstallDiff() {
   cat "$VS_CODE_SETUP_HOME/$diffList"
 
   while IFS= read -r l; do
-    code --uninstall-extension "$l"
+    "$CODE_BIN" --uninstall-extension "$l"
   done <"$VS_CODE_SETUP_HOME/$diffList"
 
   rm "$VS_CODE_SETUP_HOME/$tmpList"
   rm "$VS_CODE_SETUP_HOME/$diffList"
 }
 
-installExtentions() {
-  loggit dbug "Installing vs-code extentions"
+installExtensions() {
+  loggit dbug "Installing vs-code extensions"
 
   uninstallDiff
 
-  loggit dbug "Installing extentions"
+  loggit dbug "Installing extensions"
+  installed=$("$CODE_BIN" --list-extensions)
   while IFS= read -r l; do
     # Checking and strippig
     # Stripping to handled swithing between os's
-    if ! code --list-extensions | grep "${l//[$'\t\r\n ']/}" >/dev/null; then
-      code --install-extension "${l//[$'\t\r\n ']/}"
+    l="${l//[$'\t\r\n ']/}"
+    [ -z "$l" ] && continue
+    if ! echo "$installed" | grep -qixF "$l"; then
+      "$CODE_BIN" --install-extension "$l"
     fi
-  done <"$VS_CODE_SETUP_HOME/extentions"
+  done <"$VS_CODE_SETUP_HOME/extensions"
 
-  ln -sf "$VS_CODE_SETUP_HOME/themes/csys.theme" "$HOME/.vscode/extensions/"
+  mkdir -p "$HOME/.vscode/extensions"
+  ln -sfn "$VS_CODE_SETUP_HOME/themes/csys.theme" "$HOME/.vscode/extensions/csys.theme"
 }
 
 usage() {
@@ -80,10 +106,16 @@ usage() {
 }
 
 _setup() {
-  if ! command -v "$PACKAGE_COMMAND" >/dev/null; then
+  CODE_BIN=$(findCodeCli)
+  if [ -z "$CODE_BIN" ]; then
     brew install --cask "$PACKAGE_NAME"
+    CODE_BIN=$(findCodeCli)
   fi
-  installExtentions
+  if [ -z "$CODE_BIN" ]; then
+    loggit warn "VS Code CLI not found"
+    exit 1
+  fi
+  installExtensions
   handleVSUser
 }
 
@@ -96,7 +128,8 @@ fi
 while [ "$1" != "" ]; do
   case $1 in
   -mpl | --makePackagesList)
-    storeExtentions
+    CODE_BIN=$(findCodeCli)
+    storeExtensions
     exit
     ;;
   -v | --verbose)
