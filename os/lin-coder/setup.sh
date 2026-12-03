@@ -33,6 +33,13 @@ _setup_persisted_state() {
   find "$PERSIST_HOME/.zed_server" -maxdepth 1 -type f -name 'zed-remote-server-*' -printf '%T@ %p\n' |
     sort -rn | tail -n +3 | cut -d' ' -f2- | xargs -r -d '\n' rm -f
   _link_uv_tools
+  _clean_copilot_state
+}
+_clean_copilot_state() {
+  # Nothing from the previous run is alive after a restart, so its lock files are stale.
+  rm -f "$PERSIST_HOME"/.copilot/ide/*.lock "$PERSIST_HOME"/.copilot/permissions-config.json.transaction.lock
+  # Logs are only for debugging; sessions (session-state/) are never pruned.
+  find "$PERSIST_HOME/.copilot/logs" -type f -name 'process-*.log' -mtime +14 -delete 2>/dev/null || true
 }
 _link_uv_tools() {
   # The persisted tool venvs survive restarts, but their executables in ~/.local/bin don't.
@@ -64,11 +71,19 @@ _setup_buildx_cache() {
 }
 _setup_mcp_servers() {
   # Copilot (VS Code and the CLI) reads ~/.copilot/mcp-config.json; the dotfiles own it.
-  ln -sfn "$SCRIPT_PATH/config/mcp-config.json" "$HOME/.copilot/mcp-config.json"
+  local src="$SCRIPT_PATH/config/mcp-config.json"
+  if [ -f "$src" ]; then
+    ln -sfn "$src" "$HOME/.copilot/mcp-config.json"
+  else
+    loggit warn "MCP config missing: $src"
+  fi
 }
 _setup() {
   export CSYS_LOG_LEVEL=5
   export CSYS_SHALLOW_SETUP="true"
+
+  # Point Copilot CLI straight at the persisted dir (the ~/.copilot link stays as a fallback).
+  export COPILOT_HOME="$PERSIST_HOME/.copilot"
 
   _setup_persisted_state
   _setup_buildx_cache
