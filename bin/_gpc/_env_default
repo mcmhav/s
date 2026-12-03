@@ -11,6 +11,6 @@ export GITHUB_URL="https://github.com/$REPO_OWNER"
 
 export GITPOD_SUB_DOMAIN="gitpod-alpha"
 # export GITPOD_SUB_DOMAIN="gitpod"
-export GITPOD_BASE_DOMAIN="dataplattform.sparebank1.no"
+# export GITPOD_BASE_DOMAIN=""
 export GITPOD_DOMAIN="$GITPOD_SUB_DOMAIN.$GITPOD_BASE_DOMAIN"
 export GITPOD_HOST="https://$GITPOD_DOMAIN"
