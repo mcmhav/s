@@ -107,8 +107,8 @@ _setup() {
 
   echo 'if [ -f "$HOME/.bashrc" ]; then source "$HOME/.bashrc"; fi' >>"$HOME/.bash_profile"
 
-  # cat "$SCRIPT_PATH/config/browser-open" >"/usr/local/bin/browser-override"
-  # sudo tee -a "/usr/local/bin/xdg-open" <"$SCRIPT_PATH/config/browser-open" >/dev/null
+  cat "$SCRIPT_PATH/config/browser-open" >"/usr/local/bin/browser-override"
+  sudo tee -a "/usr/local/bin/xdg-open" <"$SCRIPT_PATH/config/browser-open" >/dev/null
 
   if ! command -v nc >/dev/null; then
     sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq netcat-openbsd >/dev/null
