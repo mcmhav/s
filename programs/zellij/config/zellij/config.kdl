@@ -200,6 +200,10 @@ plugins {
 //
 simplified_ui true
 
+// Don't show the "what's new" popup after upgrades, or tips on startup
+show_release_notes false
+show_startup_tips false
+
 // Choose the path to the default shell that zellij will use for opening new panes
 // Default: $SHELL
 //

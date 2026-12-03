@@ -36,8 +36,23 @@ function error_log() {
 	fi
 }
 
+function auto_zellij() {
+	# On Coder, attach to (or create/resurrect) the "work" zellij session once per login shell,
+	# i.e. from ssh and the web terminal. Editor terminals (VS Code, Zed) and shells already inside
+	# zellij are left alone. Detaching drops to a plain shell. Opt out with CSYS_DISABLE_AUTO_ZELLIJ=1.
+	[ "$CSYS_OS" == "$CODER_OS" ] && [ -z "$ZELLIJ" ] && [ -z "$CSYS_AUTO_ZELLIJ_DONE" ] &&
+		[ -z "$CSYS_DISABLE_AUTO_ZELLIJ" ] || return 0
+	export CSYS_AUTO_ZELLIJ_DONE=1
+	case "$TERM_PROGRAM" in vscode | zed) return 0 ;; esac
+	[ -z "$CODER_SSH_SESSION_TYPE" ] && [ "$TERM" != "dumb" ] && [ -t 0 ] && [ -t 1 ] || return 0
+	command -v zellij >/dev/null 2>&1 || return 0
+	zellij attach --create work options --default-layout work
+}
+
 function promt_commands() {
 	local curr_exit="$?"
+
+	auto_zellij
 
 	if [ "$CSYS_OS" == "$GITPOD_OS" ] || [ "$CSYS_OS" == "$CODER_OS" ]; then
 		if [ -f "$CSYS_BASHRC_D/.setup_done" ] && [ -z "$CSYS_DISABLE_AUTO_FISH" ] && command -v fish >/dev/null 2>&1; then
