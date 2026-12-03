@@ -151,6 +151,11 @@
   "python.venvPath": "~/.pyenv",
   "redhat.telemetry.enabled": false,
   "remote.SSH.defaultExtensions": ["gitpod.gitpod-remote-ssh"],
+  "remote.portsAttributes": {
+    "9999": {
+      "onAutoForward": "ignore"
+    }
+  },
   "security.workspace.trust.enabled": false,
   "security.workspace.trust.startupPrompt": "never",
   "security.workspace.trust.untrustedFiles": "open",

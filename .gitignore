@@ -18,3 +18,4 @@ update-notifier-*.json
 programs/fish/config/fish/fish_variables
 programs/fish/config/fish/conf.d/fish_frozen_*.fish
 programs/fish/config/fish/completions/copilot.fish
+programs/fish/config/fish/completions/cortex.fish

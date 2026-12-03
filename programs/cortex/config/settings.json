@@ -1,7 +1,8 @@
 {
-    "compactMode": true,
-    "autoUpdate": false,
-    "theme": "dark",
-    "cortexAgentConnectionName": "default",
-    "sqlConnectionName": "default"
+  "compactMode": true,
+  "autoUpdate": false,
+  "theme": "dark",
+  "cortexAgentConnectionName": "default",
+  "sqlConnectionName": "default",
+  "model": "claude-opus-5-5"
 }
