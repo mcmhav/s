@@ -1,6 +1,6 @@
 {
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-    "description": "Bumps the versions pinned in programs/*/setup.sh and workflows (see the # renovate: comments there), programs/zed/config/.zed-version, the prek hook revs and the GitHub Actions. Runs from .github/workflows/renovate.yml, which also sets the schedule.",
+    "description": "Bumps the versions pinned in programs/*/setup.sh and workflows (see the # renovate: comments there), programs/zed/config/.zed-version, the dprint plugins in programs/dprint/config/dprint.jsonc, the prek hook revs and the GitHub Actions. Runs from .github/workflows/renovate.yml, which also sets the schedule.",
     "extends": [
         "config:recommended"
     ],
@@ -42,6 +42,17 @@
             "datasourceTemplate": "github-releases",
             "depNameTemplate": "zed-industries/zed",
             "extractVersionTemplate": "^v(?<version>\\d+\\.\\d+\\.\\d+)$"
+        },
+        {
+            "customType": "regex",
+            "description": "dprint plugins pinned as \"npm:@dprint/<name>@x.y.z\" in the global dprint config.",
+            "managerFilePatterns": [
+                "/^programs/dprint/config/dprint\\.jsonc$/"
+            ],
+            "matchStrings": [
+                "\"npm:(?<depName>@dprint/[a-z0-9-]+)@(?<currentValue>\\d+\\.\\d+\\.\\d+)\""
+            ],
+            "datasourceTemplate": "npm"
         }
     ],
     "packageRules": [

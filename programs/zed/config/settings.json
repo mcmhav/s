@@ -815,6 +815,22 @@
         "Dockerfile": {
             "tab_size": 4
         },
+        "Markdown": {
+            // dprint (programs/dprint) instead of the bundled prettier. dprint finds its config from the
+            // working directory, but Zed runs formatters from the worktree root, so cd to the file's
+            // directory first: a repo's dprint.json wins, otherwise the global config is used.
+            "formatter": {
+                "external": {
+                    "command": "sh",
+                    "arguments": [
+                        "-c",
+                        "cd \"$(dirname \"$1\")\" 2>/dev/null; exec dprint fmt --stdin \"$1\"",
+                        "dprint",
+                        "{buffer_path}"
+                    ]
+                }
+            }
+        },
         "Python": {
             "language_servers": [
                 // Enable ty, disable basedpyright, and enable all

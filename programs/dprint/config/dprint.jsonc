@@ -1,0 +1,14 @@
+// Global dprint config, linked to ~/.config/dprint/dprint.jsonc by programs/dprint/setup.sh.
+// Used when the current directory has no dprint config of its own; a repo's dprint.json always wins.
+// Options: https://dprint.dev/plugins/markdown/config/
+{
+  "markdown": {
+    // Keep line breaks as written (the default); "always" re-wraps paragraphs at lineWidth.
+    "textWrap": "maintain"
+  },
+  // npm specifiers, since plugins.dprint.dev isn't reachable from every machine.
+  // Bumped by renovate (renovate.json).
+  "plugins": [
+    "npm:@dprint/markdown@0.29.1"
+  ]
+}
