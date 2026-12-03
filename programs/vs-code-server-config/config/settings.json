@@ -86,7 +86,16 @@
   "[dockerfile]": {
     "editor.defaultFormatter": "ms-azuretools.vscode-docker"
   },
-  "terminal.integrated.defaultProfile.linux": "bash",
+  "terminal.integrated.profiles.linux": {
+    "zellij": {
+      "path": "bash",
+      "args": ["-ic", "zellij attach --create work options --default-layout work; exec bash"],
+      "icon": "terminal-tmux"
+    }
+  },
+  "terminal.integrated.defaultProfile.linux": "zellij",
+  "terminal.integrated.automationProfile.linux": { "path": "bash" },
+  "chat.tools.terminal.terminalProfile.linux": { "path": "bash" },
   "git.confirmSync": false,
   "[typescript]": {
     "editor.defaultFormatter": "vscode.typescript-language-features"
