@@ -2,7 +2,7 @@
 
 PACKAGE_NAME="bat"
 # renovate: datasource=github-releases depName=sharkdp/bat extractVersion=^v(?<version>.+)$
-_VERSION="0.26.1"
+_VERSION="0.27.0"
 
 _install() {
   case $CSYS_OS in
