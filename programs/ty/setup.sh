@@ -2,7 +2,7 @@
 
 PACKAGE_NAME="ty"
 # renovate: datasource=github-releases depName=astral-sh/ty
-VERSION="0.0.115"
+VERSION="1.1.0"
 
 _install() {
   case $CSYS_OS in
