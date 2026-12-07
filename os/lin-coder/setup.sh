@@ -21,14 +21,14 @@ _persist() {
   ln -sfn "$persist" "$target"
 }
 _setup_persisted_state() {
-  _persist ".config/github-copilot"          # Copilot (editor/LSP) auth
-  _persist ".copilot"                        # Copilot CLI home (config.json, logs/)
-  _persist ".local/share/fish"               # fish_history
-  _persist ".snowflake/cortex/conversations" # Cortex Code conversations
-  _persist ".local/share/csys"               # `csys release` downloads, so restarts skip GitHub
-  _persist ".zed_server"                     # remote server Zed installs on connect
-  _persist ".local/share/uv/tools"           # `uv tool install` venvs (see _link_uv_tools)
-  _persist ".cache/zellij"                   # serialized zellij sessions, resurrected after restarts
+  _persist ".config/github-copilot" # Copilot (editor/LSP) auth
+  _persist ".copilot"               # Copilot CLI home (config.json, logs/)
+  _persist ".local/share/fish"      # fish_history
+  _persist ".snowflake/cortex"      # Cortex Code home (permissions.json, conversations/, history)
+  _persist ".local/share/csys"      # `csys release` downloads, so restarts skip GitHub
+  _persist ".zed_server"            # remote server Zed installs on connect
+  _persist ".local/share/uv/tools"  # `uv tool install` venvs (see _link_uv_tools)
+  _persist ".cache/zellij"          # serialized zellij sessions, resurrected after restarts
   chmod 700 "$PERSIST_HOME/.local/share/fish"
   # Each Zed version leaves a ~110 MB server behind; keep the two newest.
   find "$PERSIST_HOME/.zed_server" -maxdepth 1 -type f -name 'zed-remote-server-*' -printf '%T@ %p\n' |
