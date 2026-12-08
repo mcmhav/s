@@ -35,7 +35,7 @@ _setup_persisted_state() {
   _persist ".local/share/fish"      # fish_history
   # ~/.snowflake/cortex is an NFS mount from the pod (can't be removed or linked), so persist only
   # what matters inside it. permissions.json comes back as a fresh default after a restart and cortex
-  # renames over it, so it is merged (not linked) with the persisted copy and the read-only base.
+  # renames over it, so it is merged (not linked) with the persisted copy.
   _persist ".snowflake/cortex/conversations"
   bash "$PERSIST_HOME/bin/cortex-perms-sync" || loggit warn "cortex-perms-sync failed"
   _persist ".local/share/csys"     # `csys release` downloads, so restarts skip GitHub
