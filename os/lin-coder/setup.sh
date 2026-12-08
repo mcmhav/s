@@ -29,15 +29,32 @@ _persist() {
   echo "_persist: $target is still not a symlink to $persist (recreated concurrently?)" >&2
   return 1
 }
+_persist_file() {
+  # Like _persist, but for a single file, for when the parent directory can't be linked (e.g. it is
+  # a mount point). A tool that saves by renaming over the file replaces the link, so a real file
+  # found here is newer than the persisted copy: keep it, then link again.
+  local rel="$1"
+  local persist="$PERSIST_HOME/$rel"
+  local target="$HOME/$rel"
+  mkdir -p "$(dirname "$persist")" "$(dirname "$target")"
+  if [ -f "$target" ] && [ ! -L "$target" ]; then
+    cp -a "$target" "$persist"
+  fi
+  [ -e "$persist" ] || touch "$persist"
+  ln -sfn "$persist" "$target"
+}
 _setup_persisted_state() {
   _persist ".config/github-copilot" # Copilot (editor/LSP) auth
   _persist ".copilot"               # Copilot CLI home (config.json, logs/)
   _persist ".local/share/fish"      # fish_history
-  _persist ".snowflake/cortex"      # Cortex Code home (permissions.json, conversations/, history)
-  _persist ".local/share/csys"      # `csys release` downloads, so restarts skip GitHub
-  _persist ".zed_server"            # remote server Zed installs on connect
-  _persist ".local/share/uv/tools"  # `uv tool install` venvs (see _link_uv_tools)
-  _persist ".cache/zellij"          # serialized zellij sessions, resurrected after restarts
+  # ~/.snowflake/cortex is an NFS mount from the pod (can't be removed or linked), so persist only
+  # what matters inside it.
+  _persist ".snowflake/cortex/conversations"
+  _persist_file ".snowflake/cortex/permissions.json"
+  _persist ".local/share/csys"     # `csys release` downloads, so restarts skip GitHub
+  _persist ".zed_server"           # remote server Zed installs on connect
+  _persist ".local/share/uv/tools" # `uv tool install` venvs (see _link_uv_tools)
+  _persist ".cache/zellij"         # serialized zellij sessions, resurrected after restarts
   chmod 700 "$PERSIST_HOME/.local/share/fish"
   # Each Zed version leaves a ~110 MB server behind; keep the two newest.
   find "$PERSIST_HOME/.zed_server" -maxdepth 1 -type f -name 'zed-remote-server-*' -printf '%T@ %p\n' |
