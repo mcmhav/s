@@ -13,12 +13,21 @@ _persist() {
   local persist="$PERSIST_HOME/$rel"
   local target="$HOME/$rel"
   mkdir -p "$persist" "$(dirname "$target")"
-  if [ -d "$target" ] && [ ! -L "$target" ]; then
-    # Keep anything written before the link existed; already persisted files win.
-    cp -a --update=none "$target/." "$persist/" 2>/dev/null || true
-    rm -rf "$target"
-  fi
-  ln -sfn "$persist" "$target"
+  # Retry: something (e.g. a running tool) may recreate $target between rm and ln, and ln would
+  # then put the link inside the directory instead of replacing it.
+  for _ in 1 2 3; do
+    if [ -d "$target" ] && [ ! -L "$target" ]; then
+      rm -f "$target/$(basename "$persist")" 2>/dev/null # stray link from an earlier failed run
+      # Keep anything written before the link existed; already persisted files win.
+      cp -a --update=none "$target/." "$persist/" 2>/dev/null || true
+      rm -rf "$target"
+    fi
+    [ -d "$target" ] && [ ! -L "$target" ] || ln -sfn "$persist" "$target"
+    [ -L "$target" ] && return 0
+    sleep 1
+  done
+  echo "_persist: $target is still not a symlink to $persist (recreated concurrently?)" >&2
+  return 1
 }
 _setup_persisted_state() {
   _persist ".config/github-copilot" # Copilot (editor/LSP) auth
