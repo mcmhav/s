@@ -39,5 +39,10 @@
   {
     "key": "cmd+q",
     "command": "workbench.action.quit"
+  },
+  {
+    "key": "shift+escape",
+    "command": "workbench.action.toggleMaximizedPanel",
+    "when": "terminalFocus"
   }
 ]

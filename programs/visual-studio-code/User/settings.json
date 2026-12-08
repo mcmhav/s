@@ -1,197 +1,217 @@
 {
-  "[dockerfile]": {
-    "editor.defaultFormatter": "ms-azuretools.vscode-docker"
-  },
-  "[html]": {
-    "editor.defaultFormatter": "vscode.html-language-features"
-  },
-  "[javascript]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
-  "[json]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
-  "[jsonc]": {
-    "editor.defaultFormatter": "vscode.json-language-features"
-  },
-  "[markdown]": {
-    "editor.defaultFormatter": "fcrespo82.markdown-table-formatter"
-  },
-  "[python]": {
-    "editor.defaultFormatter": "ms-python.python",
-    "editor.formatOnType": true
-  },
-  "[yaml]": {
-    "editor.defaultFormatter": "redhat.vscode-yaml",
-    "editor.formatOnSave": true
-  },
-  "autoDocstring.docstringFormat": "numpy",
-  "autoDocstring.startOnNewLine": true,
-  "color-highlight.markerType": "dot-after",
-  "coverage-gutters.ignoredPathGlobs": "**/{node_modules,venv,vendor,.tox,.pytest_cache,__pycache__ ,build,.git,dist}/**",
-  "coverage-gutters.xmlname": "coverage.xml",
-  "cSpell.userWords": [
-    "astype",
-    "bfill",
-    "bokeh",
-    "csys",
-    "cygwin",
-    "dataset",
-    "dateutil",
-    "deserialization",
-    "dropdown",
-    "dropna",
-    "dtype",
-    "dtypes",
-    "entrypoint",
-    "eval",
-    "ffill",
-    "fillna",
-    "gapi",
-    "gcloud",
-    "gsutil",
-    "gunicorn",
-    "idxmax",
-    "iloc",
-    "inplace",
-    "iterrows",
-    "jsonify",
-    "keras",
-    "logdir",
-    "mcmhav",
-    "mlengine",
-    "numpy",
-    "persistor",
-    "pipenv",
-    "potet",
-    "pylint",
-    "pytest",
-    "Repressurizing",
-    "scrollback",
-    "scrollbar",
-    "SIGNIN",
-    "snus",
-    "tensorboard",
-    "tensorflow",
-    "tolist",
-    "UGLN",
-    "venv"
-  ],
-  "diffEditor.ignoreTrimWhitespace": false,
-  "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": true
-  },
-  "editor.formatOnSave": true,
-  "editor.minimap.renderCharacters": false,
-  "editor.minimap.showSlider": "always",
-  "editor.multiCursorModifier": "ctrlCmd",
-  "editor.rulers": [80, 100, 120],
-  "editor.suggestSelection": "first",
-  "editor.tabSize": 2,
-  "editor.wordWrap": "on",
-  "editor.wrappingIndent": "indent",
-  "eslint.packageManager": "yarn",
-  "explorer.confirmDelete": false,
-  "explorer.confirmDragAndDrop": false,
-  "explorer.openEditors.visible": 0,
-  "extensions.ignoreRecommendations": false,
-  "files.autoSave": "onFocusChange",
-  "files.exclude": {
-    "**/.classpath": true,
-    "**/.factorypath": true,
-    "**/.project": true,
-    "**/.settings": true
-  },
-  "files.insertFinalNewline": true,
-  "files.trimFinalNewlines": true,
-  "files.trimTrailingWhitespace": true,
-  "git.enableStatusBarSync": false,
-  "go.autocompleteUnimportedPackages": true,
-  "go.formatTool": "goimports",
-  "go.toolsManagement.autoUpdate": true,
-  "go.useLanguageServer": true,
-  "html.format.wrapLineLength": 90,
-  "http.proxyStrictSSL": false,
-  "javascript.updateImportsOnFileMove.enabled": "always",
-  "markdown-table-formatter.enable": true,
-  "markdown-table-formatter.markdownGrammarScopes": [
-    "markdown",
-    "python",
-    "plaintext",
-    "xml"
-  ],
-  "monkeyC.developerKeyPath": "/Users/mcmhav/r/cake/garmin/developer_key",
-  "monkeyC.javaPath": "/Library/Java/JavaVirtualMachines/openjdk-11.0.2.jdk/Contents/Home",
-  "prettier.requireConfig": true,
-  "prettier.singleQuote": true,
-  "prettier.trailingComma": "all",
-  "python.analysis.logLevel": "Trace",
-  "python.analysis.openFilesOnly": true,
-  "python.analysis.symbolsHierarchyDepthLimit": 20,
-  "python.defaultInterpreterPath": "~/.pyenv/shims/python",
-  "python.formatting.provider": "yapf",
-  "python.globalModuleInstallation": true,
-  "python.linting.mypyArgs": [],
-  "python.linting.mypyCategorySeverity.note": "Warning",
-  "python.linting.mypyEnabled": true,
-  "python.linting.pydocstyleArgs": [
-    // "--verbose",
-    // "--debug",
-    // "--config=/Users/mch/.pydocstylerc"
-    // "--config=$HOME/.pydocstylerc"
-    // "--config=looool"
-  ],
-  "python.linting.pydocstyleEnabled": true,
-  "python.linting.pylintCategorySeverity.convention": "Warning",
-  "python.linting.pylintCategorySeverity.refactor": "Warning",
-  "python.linting.pylintCategorySeverity.warning": "Information",
-  "python.linting.pylintUseMinimalCheckers": false,
-  "python.poetryPath": "/home/m/.poetry/bin/poetry",
-  "python.pythonPath": "~/.pyenv/shims/python",
-  "python.venvPath": "~/.pyenv",
-  "redhat.telemetry.enabled": false,
-  "remote.SSH.defaultExtensions": ["gitpod.gitpod-remote-ssh"],
-  "remote.portsAttributes": {
-    "9999": {
-      "onAutoForward": "ignore"
-    }
-  },
-  "security.workspace.trust.enabled": false,
-  "security.workspace.trust.startupPrompt": "never",
-  "security.workspace.trust.untrustedFiles": "open",
-  "shellcheck.customArgs": ["-x"],
-  "shellcheck.disableVersionCheck": true,
-  "tab-groups.gitBranchGroups": false,
-  "tab-groups.saveGlobally": false,
-  "terminal.integrated.defaultProfile.osx": "fish",
-  "terminal.integrated.profiles.osx": {
-    "fish": {
-      // overriding
-      "args": ["-l"],
-      "path": "/usr/local/bin/fish"
-    }
-  },
-  "update.showReleaseNotes": false,
-  "vsintellicode.modify.editor.suggestSelection": "automaticallyOverrodeDefaultValue",
-  "vsintellicode.python.completionsEnabled": false,
-  "workbench.activityBar.visible": false,
-  "workbench.editor.closeEmptyGroups": false,
-  "workbench.editor.closeOnFileDelete": false,
-  "workbench.editor.revealIfOpen": true,
-  "workbench.editor.tabSizing": "shrink",
-  "workbench.editorAssociations": {
-    "*.ipynb": "jupyter.notebook.ipynb"
-  },
-  "workbench.enableExperiments": false,
-  "workbench.list.horizontalScrolling": true,
-  "workbench.startupEditor": "newUntitledFile",
-  "workbench.statusBar.feedback.visible": false,
-  "workbench.tips.enabled": false,
-  "yaml.format.enable": true,
-  "yaml.format.singleQuote": true,
-  "zenMode.centerLayout": false,
-  "workbench.colorTheme": "csys",
-  "gitpod.host": "https://gitpod.io",
-  "window.closeWhenEmpty": false, // the default, so closing the last file doesn't close the window
-  "window.confirmBeforeClose": "always" // asks before quitting
+    "[dockerfile]": {
+        "editor.defaultFormatter": "ms-azuretools.vscode-docker"
+    },
+    "[html]": {
+        "editor.defaultFormatter": "vscode.html-language-features"
+    },
+    "[javascript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[json]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[jsonc]": {
+        "editor.defaultFormatter": "vscode.json-language-features"
+    },
+    "[markdown]": {
+        "editor.defaultFormatter": "fcrespo82.markdown-table-formatter"
+    },
+    "[python]": {
+        "editor.defaultFormatter": "ms-python.python",
+        "editor.formatOnType": true
+    },
+    "[yaml]": {
+        "editor.defaultFormatter": "redhat.vscode-yaml",
+        "editor.formatOnSave": true
+    },
+    "autoDocstring.docstringFormat": "numpy",
+    "autoDocstring.startOnNewLine": true,
+    "color-highlight.markerType": "dot-after",
+    "coverage-gutters.ignoredPathGlobs": "**/{node_modules,venv,vendor,.tox,.pytest_cache,__pycache__ ,build,.git,dist}/**",
+    "coverage-gutters.xmlname": "coverage.xml",
+    "cSpell.userWords": [
+        "astype",
+        "bfill",
+        "bokeh",
+        "csys",
+        "cygwin",
+        "dataset",
+        "dateutil",
+        "deserialization",
+        "dropdown",
+        "dropna",
+        "dtype",
+        "dtypes",
+        "entrypoint",
+        "eval",
+        "ffill",
+        "fillna",
+        "gapi",
+        "gcloud",
+        "gsutil",
+        "gunicorn",
+        "idxmax",
+        "iloc",
+        "inplace",
+        "iterrows",
+        "jsonify",
+        "keras",
+        "logdir",
+        "mcmhav",
+        "mlengine",
+        "numpy",
+        "persistor",
+        "pipenv",
+        "potet",
+        "pylint",
+        "pytest",
+        "Repressurizing",
+        "scrollback",
+        "scrollbar",
+        "SIGNIN",
+        "snus",
+        "tensorboard",
+        "tensorflow",
+        "tolist",
+        "UGLN",
+        "venv"
+    ],
+    "diffEditor.ignoreTrimWhitespace": false,
+    "editor.codeActionsOnSave": {
+        "source.fixAll.eslint": "explicit"
+    },
+    "editor.formatOnSave": true,
+    "editor.minimap.renderCharacters": false,
+    "editor.minimap.showSlider": "always",
+    "editor.multiCursorModifier": "ctrlCmd",
+    "editor.rulers": [
+        80,
+        100,
+        120
+    ],
+    "editor.suggestSelection": "first",
+    "editor.tabSize": 2,
+    "editor.wordWrap": "on",
+    "editor.wrappingIndent": "indent",
+    "eslint.packageManager": "yarn",
+    "explorer.confirmDelete": false,
+    "explorer.confirmDragAndDrop": false,
+    "explorer.openEditors.visible": 0,
+    "extensions.ignoreRecommendations": false,
+    "files.autoSave": "onFocusChange",
+    "files.exclude": {
+        "**/.classpath": true,
+        "**/.factorypath": true,
+        "**/.project": true,
+        "**/.settings": true
+    },
+    "files.insertFinalNewline": true,
+    "files.trimFinalNewlines": true,
+    "files.trimTrailingWhitespace": true,
+    "git.enableStatusBarSync": false,
+    "go.autocompleteUnimportedPackages": true,
+    "go.formatTool": "goimports",
+    "go.toolsManagement.autoUpdate": true,
+    "go.useLanguageServer": true,
+    "html.format.wrapLineLength": 90,
+    "http.proxyStrictSSL": false,
+    "javascript.updateImportsOnFileMove.enabled": "always",
+    "markdown-table-formatter.enable": true,
+    "markdown-table-formatter.markdownGrammarScopes": [
+        "markdown",
+        "python",
+        "plaintext",
+        "xml"
+    ],
+    "monkeyC.developerKeyPath": "/Users/mcmhav/r/cake/garmin/developer_key",
+    "monkeyC.javaPath": "/Library/Java/JavaVirtualMachines/openjdk-11.0.2.jdk/Contents/Home",
+    "prettier.requireConfig": true,
+    "prettier.singleQuote": true,
+    "prettier.trailingComma": "all",
+    "python.analysis.logLevel": "Trace",
+    "python.analysis.openFilesOnly": true,
+    "python.analysis.symbolsHierarchyDepthLimit": 20,
+    "python.defaultInterpreterPath": "~/.pyenv/shims/python",
+    "python.formatting.provider": "yapf",
+    "python.globalModuleInstallation": true,
+    "python.linting.mypyArgs": [],
+    "python.linting.mypyCategorySeverity.note": "Warning",
+    "python.linting.mypyEnabled": true,
+    "python.linting.pydocstyleArgs": [
+        // "--verbose",
+        // "--debug",
+        // "--config=/Users/mch/.pydocstylerc"
+        // "--config=$HOME/.pydocstylerc"
+        // "--config=looool"
+    ],
+    "python.linting.pydocstyleEnabled": true,
+    "python.linting.pylintCategorySeverity.convention": "Warning",
+    "python.linting.pylintCategorySeverity.refactor": "Warning",
+    "python.linting.pylintCategorySeverity.warning": "Information",
+    "python.linting.pylintUseMinimalCheckers": false,
+    "python.poetryPath": "/home/m/.poetry/bin/poetry",
+    "python.pythonPath": "~/.pyenv/shims/python",
+    "python.venvPath": "~/.pyenv",
+    "redhat.telemetry.enabled": false,
+    "remote.SSH.defaultExtensions": [
+        "gitpod.gitpod-remote-ssh"
+    ],
+    "remote.portsAttributes": {
+        "9999": {
+            "onAutoForward": "ignore"
+        }
+    },
+    "security.workspace.trust.enabled": false,
+    "security.workspace.trust.startupPrompt": "never",
+    "security.workspace.trust.untrustedFiles": "open",
+    "shellcheck.customArgs": [
+        "-x"
+    ],
+    "shellcheck.disableVersionCheck": true,
+    "tab-groups.gitBranchGroups": false,
+    "tab-groups.saveGlobally": false,
+    "terminal.integrated.defaultProfile.osx": "fish",
+    "terminal.integrated.profiles.osx": {
+        "fish": {
+            // overriding
+            "args": [
+                "-l"
+            ],
+            "path": "/usr/local/bin/fish"
+        }
+    },
+    "update.showReleaseNotes": false,
+    "vsintellicode.modify.editor.suggestSelection": "automaticallyOverrodeDefaultValue",
+    "vsintellicode.python.completionsEnabled": false,
+    "workbench.editor.closeEmptyGroups": false,
+    "workbench.editor.closeOnFileDelete": false,
+    "workbench.editor.revealIfOpen": true,
+    "workbench.editor.tabSizing": "shrink",
+    "workbench.editorAssociations": {
+        "*.ipynb": "jupyter.notebook.ipynb"
+    },
+    "workbench.enableExperiments": false,
+    "workbench.list.horizontalScrolling": true,
+    "workbench.startupEditor": "newUntitledFile",
+    "workbench.statusBar.feedback.visible": false,
+    "workbench.tips.enabled": false,
+    "yaml.format.enable": true,
+    "yaml.format.singleQuote": true,
+    "zenMode.centerLayout": false,
+    "workbench.colorTheme": "csys",
+    "gitpod.host": "https://gitpod.io",
+    "window.closeWhenEmpty": false, // the default, so closing the last file doesn't close the window
+    "window.confirmBeforeClose": "always",
+    "remote.SSH.remotePlatform": {},
+    "remote.SSH.connectTimeout": 1800,
+    "remote.SSH.reconnectionGraceTime": 28800,
+    "workbench.activityBar.location": "hidden",
+    "editor.fontSize": 11,
+    "terminal.integrated.fontSize": 11,
+    "chat.editor.fontSize": 11,
+    "chat.fontSize": 11,
+    "debug.console.fontSize": 11,
+    "scm.inputFontSize": 11,
+    "git.blame.statusBarItem.enabled": false // asks before quitting
 }
