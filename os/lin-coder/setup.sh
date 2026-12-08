@@ -29,28 +29,15 @@ _persist() {
   echo "_persist: $target is still not a symlink to $persist (recreated concurrently?)" >&2
   return 1
 }
-_persist_file() {
-  # Like _persist, but for a single file, for when the parent directory can't be linked (e.g. it is
-  # a mount point). A tool that saves by renaming over the file replaces the link, so a real file
-  # found here is newer than the persisted copy: keep it, then link again.
-  local rel="$1"
-  local persist="$PERSIST_HOME/$rel"
-  local target="$HOME/$rel"
-  mkdir -p "$(dirname "$persist")" "$(dirname "$target")"
-  if [ -f "$target" ] && [ ! -L "$target" ]; then
-    cp -a "$target" "$persist"
-  fi
-  [ -e "$persist" ] || touch "$persist"
-  ln -sfn "$persist" "$target"
-}
 _setup_persisted_state() {
   _persist ".config/github-copilot" # Copilot (editor/LSP) auth
   _persist ".copilot"               # Copilot CLI home (config.json, logs/)
   _persist ".local/share/fish"      # fish_history
   # ~/.snowflake/cortex is an NFS mount from the pod (can't be removed or linked), so persist only
-  # what matters inside it.
+  # what matters inside it. permissions.json comes back as a fresh default after a restart and cortex
+  # renames over it, so it is merged (not linked) with the persisted copy and the read-only base.
   _persist ".snowflake/cortex/conversations"
-  _persist_file ".snowflake/cortex/permissions.json"
+  bash "$PERSIST_HOME/bin/cortex-perms-sync" || loggit warn "cortex-perms-sync failed"
   _persist ".local/share/csys"     # `csys release` downloads, so restarts skip GitHub
   _persist ".zed_server"           # remote server Zed installs on connect
   _persist ".local/share/uv/tools" # `uv tool install` venvs (see _link_uv_tools)

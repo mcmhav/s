@@ -23,11 +23,8 @@ _setup() {
   ln -sf "$SCRIPT_PATH/config/settings.json" "$HOME/.snowflake/cortex/settings.json"
   ln -sf "$SCRIPT_PATH/config/cortex.json" "$HOME/.snowflake/cortex/cortex.json"
   # permissions.json is not linked: cortex saves it by renaming a temp file over it, which replaces
-  # a symlink. It lives in the persisted ~/.snowflake/cortex instead (see os/lin-coder/setup.sh).
-  local perms="$HOME/.snowflake/cortex/permissions.json"
-  if [ -L "$perms" ]; then
-    rm -f "$perms"
-  fi
+  # a symlink. /workspace/.home/bin/cortex-perms-sync merges it with a persisted copy and
+  # config/permissions-readonly.txt instead (run from os/lin-coder/setup.sh and the cortex wrapper).
 }
 
 _setup

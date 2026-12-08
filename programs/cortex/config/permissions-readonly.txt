@@ -1,0 +1,79 @@
+# Read-only shell commands pre-approved for Cortex Code (one base_command prefix per line).
+# Merged into ~/.snowflake/cortex/permissions.json by /workspace/.home/bin/cortex-allow-readonly
+# (run by cortex-perms-sync). Only add commands that can't write anything.
+
+# files and text
+ls
+cat
+head
+tail
+wc
+file
+stat
+du
+df
+tree
+realpath
+dirname
+basename
+pwd
+which
+rg
+grep
+jq
+yq
+diff
+sort
+uniq
+cut
+tr
+date
+uname
+whoami
+
+# git
+git status
+git log
+git diff
+git show
+git blame
+git branch --list
+git branch -a
+git branch -v
+git remote -v
+git worktree list
+git rev-parse
+git ls-files
+git describe
+git shortlog
+git reflog show
+git stash list
+git tag --list
+
+# GitHub
+gh pr view
+gh pr list
+gh pr diff
+gh pr checks
+gh pr status
+gh run view
+gh run list
+gh issue view
+gh issue list
+gh repo view
+gh release list
+gh release view
+gh auth status
+
+# env and tooling
+dope workspace get
+aws sts get-caller-identity
+snow connection list
+docker ps
+docker images
+docker logs
+docker inspect
+uv tree
+uv pip list
+uv --version
+buildx-persist --status
