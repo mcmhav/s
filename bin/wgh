@@ -8,10 +8,35 @@ _gh_status() {
   curl -s "$GH_STATUS_API" | jq_table '[ .components[] | select(.id != "0l2p9nhqnxpd") | {name,status,updated_at} ]'
 }
 
+_gh_notifications() {
+  local endpoint="notifications" cols='.subject.type, .subject.title,'
+  while [ "$1" != "" ]; do
+    case $1 in
+    -a | --all) endpoint="notifications?all=true" ;;
+    -o)
+      shift
+      [ "$1" = "wide" ] && cols=".updated_at, .reason, .repository.full_name, $cols"
+      ;;
+    esac
+    shift
+  done
+  gh api "$endpoint" --paginate -q '.[] | [
+    '"$cols"'
+    ((.subject.url // .repository.url)
+      | sub("api\\.github\\.com/repos/"; "github.com/")
+      | sub("/pulls/"; "/pull/"))
+  ] | @tsv' | column -t -s $'\t'
+}
+
 while [ "$1" != "" ]; do
   case $1 in
   status)
     _gh_status
+    exit
+    ;;
+  n | notifications)
+    shift
+    _gh_notifications "$@"
     exit
     ;;
   pr | pull-request)
