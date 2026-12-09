@@ -36,6 +36,7 @@ sudo|menumeters
 sudo|dozer
 sudo|--cask usr-sse2-rdm
 sudo|alacritty
+sudo|ghostty
 zellij
 sudo|visual-studio-code
 pre-commit

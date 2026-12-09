@@ -1,0 +1,24 @@
+# https://ghostty.org/docs/config/reference
+
+background = #101010
+foreground = #5ee39b
+cursor-color = #f81ce6
+
+palette = 0=#313131
+palette = 1=#ff6262
+palette = 2=#1DC121
+palette = 3=#C7C329
+palette = 4=#3eb5ff
+palette = 5=#C839C5
+palette = 6=#20C5C6
+palette = 7=#C7C7C7
+
+command = fish --login -C "command -v zellij-work && zellij-work || zellij"
+
+background-opacity = 0.95
+window-padding-y = 5
+window-padding-balance = true
+macos-titlebar-style = hidden
+
+# Keep Option as a compose key so Norwegian layout chars ({ } @ \ | ~ [ ]) work
+macos-option-as-alt = false
