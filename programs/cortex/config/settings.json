@@ -1,6 +1,6 @@
 {
   "compactMode": true,
-  "autoUpdate": false,
+  "autoUpdate": true,
   "theme": "dark",
   "cortexAgentConnectionName": "default",
   "sqlConnectionName": "default",
@@ -75,8 +75,15 @@
       "Bash(uv pip list:*)",
       "Bash(uv --version:*)",
       "Bash(buildx-persist --status:*)",
+      "Bash(cortex search docs:*)",
+      "Bash(cortex mcp get prefect-mcp:*)",
+      "Bash(get_django_config:*)",
+      "Bash(snowfind:*)",
+      "Bash(uv run --locked ruff:*)",
       "Write(/tmp/**)",
       "Edit(/tmp/**)",
+      "Write(/home/dp/.config/coderv2/dotfiles/**)",
+      "Edit(/home/dp/.config/coderv2/dotfiles/**)",
       "Bash(mkdir:*)",
       "Bash(mv:*)",
       "Bash(cp:*)"

@@ -30,9 +30,7 @@ _setup() {
   else
     cp "$seed" "$live"
   fi
-  # permissions.json is not linked: cortex saves it by renaming a temp file over it, which replaces
-  # a symlink. /workspace/.home/bin/cortex-perms-sync merges it with a persisted copy instead (run
-  # from os/lin-coder/setup.sh and the cortex wrapper). Global read-only rules are in
+  # permissions.json is neither linked nor persisted. Standing permissions go in
   # config/settings.json (`permissions.allow`).
 }
 
