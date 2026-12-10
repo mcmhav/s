@@ -1,0 +1,45 @@
+# Read-only shell commands pre-approved for Cortex Code (one command name per line).
+# Merged into ~/.snowflake/cortex/permissions.json as "granted" base_command entries by
+# /workspace/.home/bin/cortex-allow-readonly (run by the cortex wrapper and setup.sh).
+#
+# Why this exists: `permissions.allow` in settings.json only auto-approves commands the server-side
+# trust analysis rates RISK_LEVEL_NONE. Anything rated MEDIUM ("Command not on cortex-managed allow
+# or high-risk list") prompts anyway ("Rule allowed but trust analysis requires confirmation").
+# Cached grants in permissions.json skip that check.
+#
+# Rules for this list:
+# - One word per line. base_command keys are the command's first word only, so multi-word entries
+#   like "git status" never match.
+# - Only commands that can't write anything in ANY form. A grant covers every invocation of the
+#   command, so git, gh, docker, aws, snow, uv, dope, sed, etc. must NOT be listed here (they'd
+#   also approve git push, uv run flow run, ...). Their read-only subcommands go in
+#   settings.json `permissions.allow` instead.
+
+# files and text
+ls
+cat
+head
+tail
+wc
+file
+stat
+du
+df
+tree
+realpath
+dirname
+basename
+pwd
+which
+rg
+grep
+jq
+yq
+diff
+sort
+uniq
+cut
+tr
+date
+uname
+whoami

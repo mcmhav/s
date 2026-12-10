@@ -34,9 +34,15 @@ _setup_persisted_state() {
   _persist ".copilot"               # Copilot CLI home (config.json, logs/)
   _persist ".local/share/fish"      # fish_history
   # ~/.snowflake/cortex is an NFS mount from the pod (can't be removed or linked), so persist only
-  # what matters inside it. permissions.json is not persisted: global allow rules live in the linked
-  # settings.json (programs/cortex/config/settings.json, `permissions.allow`).
+  # what matters inside it. permissions.json is reset on restart and saved by renaming over it, so
+  # it's restored by copy instead (cortex-perms-sync), plus the read-only grants from
+  # programs/cortex/config/permissions-readonly.txt (cortex-allow-readonly). The cortex wrapper
+  # runs both around each session too.
   _persist ".snowflake/cortex/conversations"
+  if [ -x "$PERSIST_HOME/bin/cortex-perms-sync" ]; then
+    "$PERSIST_HOME/bin/cortex-perms-sync" || loggit warn "cortex-perms-sync failed"
+    "$PERSIST_HOME/bin/cortex-allow-readonly" -q || loggit warn "cortex-allow-readonly failed"
+  fi
   _persist ".local/share/csys"     # `csys release` downloads, so restarts skip GitHub
   _persist ".zed_server"           # remote server Zed installs on connect
   _persist ".local/share/uv/tools" # `uv tool install` venvs (see _link_uv_tools)
