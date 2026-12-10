@@ -74,7 +74,12 @@
       "Bash(uv tree:*)",
       "Bash(uv pip list:*)",
       "Bash(uv --version:*)",
-      "Bash(buildx-persist --status:*)"
+      "Bash(buildx-persist --status:*)",
+      "Write(/tmp/**)",
+      "Edit(/tmp/**)",
+      "Bash(mkdir:*)",
+      "Bash(mv:*)",
+      "Bash(cp:*)"
     ]
   }
 }
