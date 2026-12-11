@@ -240,6 +240,10 @@ pane_frames false
 // mouse_mode false
 mouse_mode true
 advanced_mouse_actions false
+copy_on_select true
+support_kitty_keyboard_protocol false
+disable_session_metadata true
+theme "mono"
 
 // Configure the scroll back buffer size
 // This is the number of lines zellij stores for each pane in the scroll back
@@ -295,17 +299,102 @@ copy_command "rcopy"                     // osx
 // theme_dir "/path/to/my/theme_dir"
 
 themes {
-    default {
-        fg 248 248 240
-        bg 27 29 30
-        black 0 0 0
-        red 255 0 0
-        green 249 39 114
-        yellow 255 255 0
-        blue 102 217 239
-        magenta 174 129 255
-        cyan 0 255 255
-        white 255 255 255
-        orange 253 151 31
+    mono {
+        text_unselected {
+            base 248 248 240
+            background 27 29 30
+            emphasis_0 253 151 31
+            emphasis_1 0 255 255
+            emphasis_2 249 39 114
+            emphasis_3 174 129 255
+        }
+        text_selected {
+            base 248 248 240
+            background 60 62 63
+            emphasis_0 253 151 31
+            emphasis_1 0 255 255
+            emphasis_2 249 39 114
+            emphasis_3 174 129 255
+        }
+        ribbon_unselected {
+            base 27 29 30
+            background 248 248 240
+            emphasis_0 255 0 0
+            emphasis_1 248 248 240
+            emphasis_2 102 217 239
+            emphasis_3 174 129 255
+        }
+        ribbon_selected {
+            base 27 29 30
+            background 249 39 114
+            emphasis_0 255 0 0
+            emphasis_1 253 151 31
+            emphasis_2 174 129 255
+            emphasis_3 102 217 239
+        }
+        table_title {
+            base 249 39 114
+            background 27 29 30
+            emphasis_0 253 151 31
+            emphasis_1 0 255 255
+            emphasis_2 249 39 114
+            emphasis_3 174 129 255
+        }
+        table_cell_unselected {
+            base 248 248 240
+            background 27 29 30
+            emphasis_0 253 151 31
+            emphasis_1 0 255 255
+            emphasis_2 249 39 114
+            emphasis_3 174 129 255
+        }
+        table_cell_selected {
+            base 248 248 240
+            background 60 62 63
+            emphasis_0 253 151 31
+            emphasis_1 0 255 255
+            emphasis_2 249 39 114
+            emphasis_3 174 129 255
+        }
+        list_unselected {
+            base 248 248 240
+            background 27 29 30
+            emphasis_0 253 151 31
+            emphasis_1 0 255 255
+            emphasis_2 249 39 114
+            emphasis_3 174 129 255
+        }
+        list_selected {
+            base 248 248 240
+            background 60 62 63
+            emphasis_0 253 151 31
+            emphasis_1 0 255 255
+            emphasis_2 249 39 114
+            emphasis_3 174 129 255
+        }
+        frame_unselected {
+            base 60 62 63
+            background 27 29 30
+            emphasis_0 253 151 31
+            emphasis_1 0 255 255
+            emphasis_2 249 39 114
+            emphasis_3 174 129 255
+        }
+        frame_selected {
+            base 249 39 114
+            background 27 29 30
+            emphasis_0 253 151 31
+            emphasis_1 0 255 255
+            emphasis_2 249 39 114
+            emphasis_3 174 129 255
+        }
+        frame_highlight {
+            base 253 151 31
+            background 27 29 30
+            emphasis_0 253 151 31
+            emphasis_1 249 39 114
+            emphasis_2 249 39 114
+            emphasis_3 249 39 114
+        }
     }
 }

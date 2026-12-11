@@ -131,3 +131,5 @@ export TF_CLI_ARGS_plan="-lock=false"
 
 # tmpdir
 export TMPDIR=/tmp
+
+export COLORTERM=truecolor
