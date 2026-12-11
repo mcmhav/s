@@ -18,6 +18,11 @@ if [ -x /usr/bin/dircolors ] || [ "$(uname -s)" == "Darwin" ]; then
 	alias less='less -r'
 fi
 
+if command -v lsd 1>/dev/null 2>&1; then
+	alias ls='lsd'
+	alias tree='lsd --tree'
+fi
+
 if command -v bat 1>/dev/null 2>&1; then
 	alias cat='bat'
 	alias less='bat'
