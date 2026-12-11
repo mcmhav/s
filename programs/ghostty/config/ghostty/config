@@ -13,11 +13,19 @@ palette = 5=#C839C5
 palette = 6=#20C5C6
 palette = 7=#C7C7C7
 
-command = fish --login -C "command -v zellij-work && zellij-work || zellij"
+# command = /opt/homebrew/bin/fish --login -C "command -v zellij-work && zellij-work || zellij"
+# command = /bin/zsh -lic 'exec fish --login -C "command -v zellij-work && zellij-work || zellij"'
+
+font-size = 10
+font-family = "Menlo"
+font-style = "Regular"
+font-thicken = true
+# font-family = "SF Mono"
 
 background-opacity = 0.95
 window-padding-y = 5
 window-padding-balance = true
+window-colorspace = display-p3
 macos-titlebar-style = hidden
 
 # Keep Option as a compose key so Norwegian layout chars ({ } @ \ | ~ [ ]) work
