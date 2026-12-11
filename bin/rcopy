@@ -1,15 +1,34 @@
 #!/usr/bin/env bash
 
-# Read input from Stdin (Vim pipes text into this)
+# Read input from Stdin (Vim and zellij pipe text into this)
 input=$(cat)
 
 if [ -z "$input" ]; then
   exit 0
 fi
 
+# Local (Mac): no tunnel needed, copy straight to the clipboard
+if [ "$(uname)" = "Darwin" ]; then
+  printf '%s' "$input" | pbcopy
+  exit 0
+fi
+
+# Drop an identical copy that arrives within 2s of the previous one
+# (a selection can trigger the copy command more than once)
+stamp="${TMPDIR:-/tmp}/rcopy.last"
+sum=$(printf '%s' "$input" | cksum | cut -d' ' -f1,2)
+now=$(date +%s)
+if [ -f "$stamp" ]; then
+  read -r last_sum last_time <"$stamp"
+  if [ "$sum" = "$last_sum" ] && [ $((now - last_time)) -lt 2 ]; then
+    exit 0
+  fi
+fi
+echo "$sum $now" >"$stamp"
+
 # Base64 encode
-encoded=$(echo -n "$input" | base64)
+encoded=$(printf '%s' "$input" | base64)
 
 # Send to Mac Listener
 # nc stderr (e.g. "setsockopt TCP_NODELAY") must not reach the terminal: it corrupts the TUI
-echo -e "$HOSTNAME COPY\n$encoded" | nc -q 1 localhost 9999 2>>"${TMPDIR:-/tmp}/rcopy.err" >/dev/null
+printf '%s COPY\n%s\n' "$HOSTNAME" "$encoded" | nc -q 1 localhost 9999 2>>"${TMPDIR:-/tmp}/rcopy.err" >/dev/null
