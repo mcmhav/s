@@ -11,4 +11,5 @@ fi
 encoded=$(echo -n "$input" | base64)
 
 # Send to Mac Listener
-echo -e "$HOSTNAME COPY\n$encoded" | nc -q 0 localhost 9999
+# nc stderr (e.g. "setsockopt TCP_NODELAY") must not reach the terminal: it corrupts the TUI
+echo -e "$HOSTNAME COPY\n$encoded" | nc -q 0 localhost 9999 2>>"${TMPDIR:-/tmp}/rcopy.err" >/dev/null
