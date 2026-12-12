@@ -2,7 +2,7 @@
 
 PACKAGE_COMMAND="kubectl"
 # renovate: datasource=github-releases depName=kubernetes/kubernetes
-VERSION="v1.37.3"
+VERSION="v1.37.4"
 
 _install_release() {
   case "$(csys release --arch)" in
