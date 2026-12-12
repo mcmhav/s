@@ -25,7 +25,7 @@ repos:
         files: \.bashrc$
 
   - repo: https://github.com/MaxWinterstein/shfmt-py
-    rev: v4.2.0
+    rev: v4.3.0
     hooks:
       - id: shfmt
         exclude: ^programs/zsh/
