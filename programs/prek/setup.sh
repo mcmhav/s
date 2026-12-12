@@ -2,7 +2,7 @@
 
 PACKAGE_NAME="prek"
 # renovate: datasource=github-releases depName=j178/prek extractVersion=^v(?<version>.+)$
-VERSION="0.6.0"
+VERSION="0.6.1"
 
 _install() {
   case $CSYS_OS in
