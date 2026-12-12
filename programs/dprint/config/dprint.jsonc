@@ -9,6 +9,6 @@
   // npm specifiers, since plugins.dprint.dev isn't reachable from every machine.
   // Bumped by renovate (renovate.json).
   "plugins": [
-    "npm:@dprint/markdown@0.29.1"
+    "npm:@dprint/markdown@0.31.1"
   ]
 }
