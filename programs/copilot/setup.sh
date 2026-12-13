@@ -36,7 +36,10 @@ _setup() {
     return 0
   fi
 
-  if [ "$(copilot --version 2>/dev/null | head -n1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n1)" != "$VERSION" ]; then
+  # Copilot self-updates, so only install when it's missing or older than the pinned version.
+  local current
+  current="$(copilot --version 2>/dev/null | head -n1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n1)"
+  if [ -z "$current" ] || [ "$(printf '%s\n%s\n' "$VERSION" "$current" | sort -V | head -n1)" != "$VERSION" ]; then
     _install
   fi
 }
