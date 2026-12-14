@@ -2,7 +2,7 @@
 
 PACKAGE_NAME="copilot"
 # renovate: datasource=npm depName=@github/copilot
-VERSION="1.0.123"
+VERSION="1.0.124"
 
 _install() {
   case $CSYS_OS in
