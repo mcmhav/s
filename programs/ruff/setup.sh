@@ -2,7 +2,7 @@
 
 PACKAGE_NAME="ruff"
 # renovate: datasource=github-releases depName=astral-sh/ruff
-VERSION="0.17.6"
+VERSION="0.17.7"
 
 _install() {
   case $CSYS_OS in
