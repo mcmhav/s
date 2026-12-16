@@ -12,6 +12,15 @@ _persist() {
   local rel="$1"
   local persist="$PERSIST_HOME/$rel"
   local target="$HOME/$rel"
+  # In this workspace HOME is already /workspace/.home. Avoid linking each path to itself,
+  # and remove self-links left by earlier runs before recreating the directories.
+  if [ "$target" = "$persist" ]; then
+    if [ -L "$target" ] && [ "$(readlink "$target")" = "$target" ]; then
+      rm -f "$target" || return 1
+    fi
+    mkdir -p "$target" || return 1
+    return 0
+  fi
   mkdir -p "$persist" "$(dirname "$target")"
   # Retry: something (e.g. a running tool) may recreate $target between rm and ln, and ln would
   # then put the link inside the directory instead of replacing it.
