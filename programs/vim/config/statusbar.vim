@@ -41,9 +41,10 @@ function! RaiRai()
 endfunction
 
 " Left
-set statusline=
+" First segment must use `=`: in nvim 0.13+ an empty statusline means the default
+" (remote host, path, ruler), and `+=` appends to that
 "set statusline+=%{(RaiRai())}
-set statusline+=%#NormalMode#%{(mode()=='n')?'\ \ N\ ':''}
+set statusline=%#NormalMode#%{(mode()=='n')?'\ \ N\ ':''}
 set statusline+=%#InsertMode#%{(mode()=='i')?'\ \ I\ ':''}
 set statusline+=%#ReplaceMode#%{(mode()=='r')?'\ \ R\ ':''}
 " Visual
