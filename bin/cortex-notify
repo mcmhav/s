@@ -11,14 +11,59 @@
 #
 # Events: start (SessionStart), working (UserPromptSubmit/PostToolUse), pretool (PreToolUse),
 # notification (Notification), done (Stop), end (SessionEnd).
+#
+# No hook fires when a permission prompt is answered (the next one is PostToolUse, after the tool
+# has run), so a permission prompt would show "needs permission" for the whole run. To avoid that,
+# a permission prompt starts a detached watcher (`cortex-notify _watch`) that polls Cortex's log
+# for this session's "Permission response:" line and then switches back to "working". Each
+# reported state is recorded per session in $state_dir; the watcher stops as soon as another
+# hook has reported a newer state, or when cortex exits.
+log=${CORTEX_LOG:-$HOME/.snowflake/cortex/logs/coco.log}
+state_dir=${XDG_RUNTIME_DIR:-/tmp}/cortex-notify-$(id -u)
+
+osc7501() { printf '\033]7501;state=%s:app=cortex\033\\' "$1"; }
+title() { printf '\033]0;cortex: %s\007' "$1"; }
+attention() { printf '\a\033]9;%s\007' "$1"; }
+
+# _watch <session_id> <token> <log offset> <cortex pid>: runs detached, stdout is the terminal.
+if [ "$1" = _watch ]; then
+  session=$2 token=$3 base=$4 pid=$5 sf=$state_dir/$2
+  off=$base i=0
+  while [ $i -lt 86400 ]; do
+    sleep 1
+    i=$((i + 1))
+    [ "$(cat "$sf" 2>/dev/null)" = "permission $token" ] || exit 0
+    [ -z "$pid" ] || kill -0 "$pid" 2>/dev/null || exit 0
+    size=$(stat -c %s "$log" 2>/dev/null) || continue
+    [ "$size" -lt "$off" ] && base=0 off=0 # rotated/truncated
+    [ "$size" -eq "$off" ] && continue
+    # Re-read a little before the last offset so a line split across two polls isn't missed.
+    start=$((off - 4096))
+    [ "$start" -lt "$base" ] && start=$base
+    if tail -c +$((start + 1)) "$log" | head -c $((size - start)) |
+      grep -F "\"session_id\":\"$session\"" | grep -qF '"msg":"Permission response: '; then
+      [ "$(cat "$sf" 2>/dev/null)" = "permission $token" ] || exit 0
+      echo "working $token" >"$sf"
+      osc7501 working && title 'working…'
+      exit 0
+    fi
+    off=$size
+  done
+  exit 0
+fi
+
 input=$(cat 2>/dev/null)
 tty=${CORTEX_TTY:-/dev/tty}
 [ -w "$tty" ] || exit 0
 
 field() { printf '%s' "$input" | jq -r ".$1 // empty" 2>/dev/null; }
-osc7501() { printf '\033]7501;state=%s:app=cortex\033\\' "$1"; }
-title() { printf '\033]0;cortex: %s\007' "$1"; }
-attention() { printf '\a\033]9;%s\007' "$1"; }
+cortex_pid() {
+  p=$PPID
+  while [ "${p:-0}" -gt 1 ]; do
+    [ "$(cat "/proc/$p/comm" 2>/dev/null)" = cortex ] && echo "$p" && return
+    p=$(cut -d' ' -f4 "/proc/$p/stat" 2>/dev/null)
+  done
+}
 
 state=$1
 case "$1" in
@@ -47,5 +92,14 @@ question) osc7501 'blocked:kind=question' && title 'NEEDS INPUT' && attention 'C
 plan) osc7501 'blocked:kind=question' && title 'PLAN READY' && attention 'Cortex Code plan ready for review' ;;
 done) osc7501 'done' && title 'done' && attention 'Cortex Code finished' ;;
 end) osc7501 clear ;;
+*) exit 0 ;;
 esac >>"$tty" 2>/dev/null
+
+session=$(field session_id)
+[ -n "$session" ] && mkdir -p "$state_dir" 2>/dev/null && echo "$state $$" >"$state_dir/$session" 2>/dev/null
+if [ "$state" = permission ] && [ -n "$session" ] && [ -r "$log" ]; then
+  # Fully detached (own session, no pipes back to cortex) so the hook returns immediately.
+  setsid -f "$0" _watch "$session" "$$" "$(stat -c %s "$log")" "$(cortex_pid)" \
+    </dev/null >>"$tty" 2>/dev/null
+fi
 exit 0
