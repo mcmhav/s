@@ -1,35 +1,57 @@
 #!/usr/bin/env bash
 
-source param_parser --params "l i u" --incomming_params "$@"
+_usage() {
+  cat <<USAGE
+Usage: fif [-l DIR] [-i DIR]... [-u[u[u]]]
+
+Search file contents with rg + fzf and open the selection in vim.
+
+  -l DIR  search in DIR (default: .)
+  -i DIR  exclude DIR (repeatable)
+  -u      also search ignored files (.gitignore, .ignore, ...)
+  -uu     ... and the .git directory
+  -uuu    ... and binary files
+
+Hidden files are always searched; .git is skipped unless -uu.
+USAGE
+}
 
 _find_in_files() {
-  search_location="."
-  if [ -n "$PARAM_L" ]; then
-    search_location="$PARAM_L"
+  local search_location="."
+  local unrestricted=0
+  local rg_args=(--no-heading --hidden --line-number)
+  local opt OPTIND
+
+  while getopts "l:i:uh" opt; do
+    case "$opt" in
+    l) search_location="$OPTARG" ;;
+    i) rg_args+=(--glob "!${OPTARG%/}/") ;;
+    u) unrestricted=$((unrestricted + 1)) ;;
+    h) _usage && return 0 ;;
+    *) _usage >&2 && return 1 ;;
+    esac
+  done
+
+  if [ "$unrestricted" -ge 1 ]; then
+    rg_args+=(--no-ignore)
+  fi
+  if [ "$unrestricted" -lt 2 ]; then
+    rg_args+=(--glob '!.git/')
+  fi
+  if [ "$unrestricted" -ge 3 ]; then
+    rg_args+=(--binary)
   fi
 
-  EXTRA_IGNORE=""
-  if [ -n "$PARAM_I" ]; then
-    # EXTRA_IGNORE="--ignore $PARAM_I" # ag
-    EXTRA_IGNORE="--ignore !$PARAM_I/" # rg
-  fi
-  UNRESTRICTED=""
-  if [ -n "$PARAM_U" ]; then
-    UNRESTRICTED="-u"
-  fi
+  local search_result
+  search_result=$(cd "$search_location" && rg "${rg_args[@]}" "." | fzf -e)
+  [ -z "$search_result" ] && return 0
 
-  # ag_fzf_result=$(cd "$search_location" && ag --noheading --hidden --ignore ".git" "." $EXTRA_IGNORE | fzf -e)
-  search_result=$(cd "$search_location" && rg --no-heading --hidden --line-number "." $EXTRA_IGNORE "$UNRESTRICTED" | fzf -e)
-
-  search_result="$search_location/$search_result"
-
-  selected_file=$(echo "$search_result" | awk 'BEGIN {FS=":";} { print $1 }')
+  local selected_file selected_line_num
+  selected_file="$search_location/$(echo "$search_result" | awk 'BEGIN {FS=":";} { print $1 }')"
   selected_line_num=$(echo "$search_result" | awk 'BEGIN {FS=":";} { print $2 }')
 
-  if [ -n "$selected_file" ] && [ "$selected_file" != "./" ]; then
-    vim "$selected_file" +"$selected_line_num"
-    echo "$selected_file"
-  fi
+  vim "$selected_file" +"$selected_line_num"
+  echo "$selected_file"
 }
 
 _find_in_files "$@"
