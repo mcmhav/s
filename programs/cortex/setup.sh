@@ -21,6 +21,8 @@ _setup() {
 
   mkdir -p "$HOME/.snowflake/cortex"
   ln -sf "$SCRIPT_PATH/config/settings.json" "$HOME/.snowflake/cortex/settings.json"
+  # Status hooks (cortex-notify): OSC 7501 agent status for zellij, pane title, bell.
+  ln -sf "$SCRIPT_PATH/config/hooks.json" "$HOME/.snowflake/cortex/hooks.json"
   # cortex.json is cortex's own state file (hint index, timestamps, trusted projects) and is rewritten
   # every session, so it is not linked. The keys worth keeping are merged in from a seed; the seed wins.
   local live="$HOME/.snowflake/cortex/cortex.json" seed="$SCRIPT_PATH/config/cortex.seed.json"

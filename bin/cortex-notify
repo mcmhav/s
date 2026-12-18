@@ -1,0 +1,51 @@
+#!/bin/sh
+# cortex-notify <event>: tell the terminal (and zellij) what Cortex Code is doing.
+#
+# Run by the Cortex Code hooks in the dotfiles' programs/cortex/config/hooks.json (by name, from
+# PATH), with the hook input JSON on stdin. Reports the agent status with OSC 7501 (zellij's
+# program-status protocol, the same one Copilot CLI emits natively), which zellij shows as pane/tab
+# markers and in its inbox. Also sets the pane title, and for "needs input"/"done" rings the bell
+# and sends an OSC 9 notification.
+# Hook stdout goes to the agent, so everything is written to the terminal directly: $CORTEX_TTY
+# (exported by the cortex wrapper), falling back to /dev/tty. Always exits 0 so it never blocks.
+#
+# Events: start (SessionStart), working (UserPromptSubmit/PostToolUse), pretool (PreToolUse),
+# notification (Notification), done (Stop), end (SessionEnd).
+input=$(cat 2>/dev/null)
+tty=${CORTEX_TTY:-/dev/tty}
+[ -w "$tty" ] || exit 0
+
+field() { printf '%s' "$input" | jq -r ".$1 // empty" 2>/dev/null; }
+osc7501() { printf '\033]7501;state=%s:app=cortex\033\\' "$1"; }
+title() { printf '\033]0;cortex: %s\007' "$1"; }
+attention() { printf '\a\033]9;%s\007' "$1"; }
+
+state=$1
+case "$1" in
+pretool)
+  case $(field tool_name) in
+  AskUserQuestion) state=question ;;
+  ExitPlanMode) state=plan ;;
+  *) state=working ;;
+  esac
+  ;;
+notification)
+  case $(field notification_type) in
+  permission_prompt | permission) state=permission ;;
+  ask_user_question) state=question ;;
+  exit_plan_mode) state=plan ;;
+  *) exit 0 ;; # "finished" etc.: Stop covers it
+  esac
+  ;;
+esac
+
+case "$state" in
+start) osc7501 idle && title idle ;;
+working) osc7501 working && title 'working…' ;;
+permission) osc7501 'blocked:kind=permission' && title 'NEEDS PERMISSION' && attention 'Cortex Code needs permission' ;;
+question) osc7501 'blocked:kind=question' && title 'NEEDS INPUT' && attention 'Cortex Code has a question' ;;
+plan) osc7501 'blocked:kind=question' && title 'PLAN READY' && attention 'Cortex Code plan ready for review' ;;
+done) osc7501 'done' && title 'done' && attention 'Cortex Code finished' ;;
+end) osc7501 clear ;;
+esac >>"$tty" 2>/dev/null
+exit 0
