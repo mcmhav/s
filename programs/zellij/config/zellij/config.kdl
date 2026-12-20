@@ -209,6 +209,12 @@ show_startup_tips false
 //
 default_shell "fish"
 
+// Programs in panes talk to zellij, not the outer terminal, so don't inherit its TERM
+// (e.g. xterm-ghostty, whose terminfo is missing on remote hosts like the Coder workspace).
+env {
+    TERM "xterm-256color"
+}
+
 // Toggle between having pane frames around the panes
 // Options:
 //   - true (default)
