@@ -3,7 +3,7 @@
 PACKAGE_NAME="yq"
 PACKAGE_COMMAND="yq"
 # renovate: datasource=github-releases depName=mikefarah/yq extractVersion=^v(?<version>.+)$
-VERSION="4.54.3"
+VERSION="4.55.1"
 
 _install() {
   case $CSYS_OS in
