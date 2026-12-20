@@ -6,7 +6,7 @@
 SCRIPT_PATH="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
 PACKAGE_NAME="dprint"
 # renovate: datasource=github-releases depName=dprint/dprint
-VERSION="0.66.3"
+VERSION="0.67.1"
 
 _install() {
   case $CSYS_OS in
