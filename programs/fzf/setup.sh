@@ -2,7 +2,7 @@
 
 PACKAGE_NAME="fzf"
 # renovate: datasource=github-releases depName=junegunn/fzf extractVersion=^v(?<version>.+)$
-VERSION="0.75.0"
+VERSION="0.76.0"
 
 _install() {
   case $CSYS_OS in
