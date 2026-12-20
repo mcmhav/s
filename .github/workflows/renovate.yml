@@ -7,7 +7,7 @@ on:
   schedule:
     # Off the hour: GitHub delays scheduled runs under load (worst at the start
     # of each hour, often by hours here) and may drop them.
-    - cron: "23 2 * * 1" # Mondays 02:23 UTC
+    - cron: "23 2 * * 0" # Sundays 02:23 UTC
   workflow_dispatch:
     inputs:
       log-level:
